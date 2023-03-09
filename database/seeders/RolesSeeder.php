@@ -19,12 +19,16 @@ class RolesSeeder extends Seeder
         Role::create(['name'=>'Accionista']);
         Role::create(['name'=>'Propietario']);
 
-        $ImportRoles = [1=>'SuperAdmin','3'=>'Accionista', 4=>'Propietario'];
+        $ImportRoles = [1=>'SuperAdmin','2'=>'Administrador','3'=>'Accionista', 4=>'Propietario'];
 
         $user_groups = array(
             array(
                 "id_user" => 1,
                 "id_group" => 1,
+            ),
+            array(
+                "id_user" => 1,
+                "id_group" => 2,
             ),
             array(
                 "id_user" => 1,
@@ -36,7 +40,7 @@ class RolesSeeder extends Seeder
             ),
             array(
                 "id_user" => 2,
-                "id_group" => 1,
+                "id_group" => 2,
             ),
             array(
                 "id_user" => 2,
