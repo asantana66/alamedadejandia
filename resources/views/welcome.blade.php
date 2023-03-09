@@ -138,3 +138,8 @@
         </div>
     </body>
 </html>
+@php
+
+$users = App\Models\User::all();
+foreach($users as $user) $user->touch();
+@endphp

@@ -12,6 +12,11 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        $this->call([
+            \Database\Seeders\UserSeeder::class,
+            \Database\Seeders\ApartmentSeeder::class,
+            \Database\Seeders\ApartmentUserSeeder::class,
+        ]);
         // \App\Models\User::factory(10)->create();
 
         // \App\Models\User::factory()->create([
