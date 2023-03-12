@@ -16,7 +16,9 @@ class DatabaseSeeder extends Seeder
             // \Database\Seeders\UserSeeder::class,
             // \Database\Seeders\ApartmentSeeder::class,
             // \Database\Seeders\ApartmentUserSeeder::class,
-            \Database\Seeders\RolesSeeder::class,
+            // \Database\Seeders\RolesSeeder::class,
+            // \Database\Seeders\VatSeeder::class,
+            \Database\Seeders\WithholdingSeeder::class,
         ]);
         // \App\Models\User::factory(10)->create();
 
