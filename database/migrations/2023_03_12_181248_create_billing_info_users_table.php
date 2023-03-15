@@ -14,7 +14,8 @@ return new class extends Migration
         Schema::create('billing_info_users', function (Blueprint $table) {
             $table->id();
             $table->bigInteger('user_id')->unsigned();
-            $table->string('tax_id, 12');
+            $table->bigInteger('tax_id')->unsigned()->default(3);
+            $table->string('tax_identification_code', 12);
             $table->string('address', 512);
             $table->string('iban', 25);
             $table->bigInteger('counter')->default(1);

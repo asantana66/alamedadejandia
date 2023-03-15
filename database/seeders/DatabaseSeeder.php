@@ -3,7 +3,10 @@
 namespace Database\Seeders;
 
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+
+use App\Models\BillingInfoUser;
 use Illuminate\Database\Seeder;
+use Database\Factories\BillInfoUserFactory;
 
 class DatabaseSeeder extends Seeder
 {
@@ -18,8 +21,14 @@ class DatabaseSeeder extends Seeder
             // \Database\Seeders\ApartmentUserSeeder::class,
             // \Database\Seeders\RolesSeeder::class,
             // \Database\Seeders\VatSeeder::class,
-            \Database\Seeders\WithholdingSeeder::class,
+            // \Database\Seeders\WithholdingSeeder::class,
         ]);
+        // foreach(\App\Models\User::all() as $user)
+        // {
+        //     BillingInfoUser::factory()->for($user)->create();
+        // }
+
+        
         // \App\Models\User::factory(10)->create();
 
         // \App\Models\User::factory()->create([

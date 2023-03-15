@@ -17,7 +17,7 @@ return new class extends Migration
             $table->bigInteger('client_id')->unsigned()->default(2);
             $table->date('date');
             $table->string('doc_num', 50);
-            $table->string('tax_id', 12);
+            $table->string('tax_identification_code', 12);
             $table->string('address', 512);
             $table->decimal('taxable_base', 8, 2);
             $table->decimal('taxs', 7, 2);
