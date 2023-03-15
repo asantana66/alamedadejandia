@@ -4,6 +4,7 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 
+use App\Models\BillingInfoUser;
 use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Support\Collection;
 use Spatie\Permission\Traits\HasRoles;
@@ -53,5 +54,9 @@ class User extends Authenticatable
                 $attributes['surname'] . ', ' .$attributes['name']
             ),
         );
+    }
+
+    public function billinginfo() {
+        return $this->hasOne(BillingInfoUser::class);
     }
 }

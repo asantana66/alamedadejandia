@@ -8,4 +8,9 @@ use Illuminate\Database\Eloquent\Model;
 class BillingInfoUser extends Model
 {
     use HasFactory;
+
+    public function user()
+    {
+        return $this->belongsTo(\App\Models\User::class);
+    }
 }
