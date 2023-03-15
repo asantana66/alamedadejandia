@@ -21,3 +21,6 @@ Route::get('/', function () {
 Auth::routes();
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+Route::get('/rents/generate', [App\Http\Controllers\RentsController::class, 'generate'])->name('rents.generate');
+Route::post('/rents/generate', [App\Http\Controllers\RentsController::class, 'generate'])->name('rents.generate');
+Route::get('/rents/generateFactura', [App\Http\Controllers\RentsController::class, 'generateFactura'])->name('rents.generate.factura');

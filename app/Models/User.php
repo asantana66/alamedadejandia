@@ -4,6 +4,8 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 
+use App\Models\Apartment;
+use App\Models\Withholding;
 use App\Models\BillingInfoUser;
 use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Support\Collection;
@@ -56,7 +58,13 @@ class User extends Authenticatable
         );
     }
 
-    public function billinginfo() {
+    public function billinginfo()
+    {
         return $this->hasOne(BillingInfoUser::class);
+    }
+
+    public function apartments()
+    {
+        return $this->belongsToMany(Apartment::class)->withPivot('share');
     }
 }

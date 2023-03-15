@@ -19,5 +19,13 @@
             </div>
         </div>
     </div>
+    <ul>
+        <li>
+            <a href="{{route('rents.generate')}}">Generar rentas según contrato</a>
+        </li>
+        <li>
+            <a href="{{route('rents.generate.factura')}}">Generar facturas</a>
+        </li>
+    </ul>
 </div>
 @endsection
