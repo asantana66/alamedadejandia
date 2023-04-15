@@ -53,7 +53,7 @@ class User extends Authenticatable
     {
         return Attribute::make(
             get: fn(mixed $value, array $attributes) => (
-                $attributes['surname'] . ', ' .$attributes['name']
+                ($attributes['surname'] != '-' ? $attributes['surname']:'') . (!empty($attributes['surname']) && $attributes['surname'] != '-' ? ', ':'') . $attributes['name']
             ),
         );
     }
@@ -66,5 +66,10 @@ class User extends Authenticatable
     public function apartments()
     {
         return $this->belongsToMany(Apartment::class)->withPivot('share');
+    }
+
+    public function bills()
+    {
+        return $this->hasMany(BillUser::class, 'emitter_id');
     }
 }

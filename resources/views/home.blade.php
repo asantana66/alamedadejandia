@@ -3,7 +3,21 @@
 @section('content')
 <div class="container">
     <div class="row justify-content-center">
-        <div class="col-md-8">
+        <div class="col-md-3">
+            <a href="#" class="hide-menu"><<</a>
+            <ul>
+                <li>
+                    <a href="{{route('apartments')}}">Apartamentos</a>
+                </li>
+                <li>
+                    <a href="{{route('rents.generate')}}">Generar rentas según contrato</a>
+                </li>
+                <li>
+                    <a href="{{route('bills.generate')}}">Generar facturas</a>
+                </li>
+            </ul>
+        </div>
+        <div class="col">
             <div class="card">
                 <div class="card-header">{{ __('Dashboard') }}</div>
 
@@ -19,13 +33,18 @@
             </div>
         </div>
     </div>
-    <ul>
-        <li>
-            <a href="{{route('rents.generate')}}">Generar rentas según contrato</a>
-        </li>
-        <li>
-            <a href="{{route('rents.generate.factura')}}">Generar facturas</a>
-        </li>
-    </ul>
 </div>
 @endsection
+
+@push('scripts')
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        console.log('Opps!');
+        document.querySelector('.hide-menu').addEventListener('click', function(e){
+            e.preventDefault();
+            console.log('Oppa!',this);
+        });
+    });
+</script>
+
+@endpush

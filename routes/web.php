@@ -21,6 +21,19 @@ Route::get('/', function () {
 Auth::routes();
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
-Route::get('/rents/generate', [App\Http\Controllers\RentsController::class, 'generate'])->name('rents.generate');
-Route::post('/rents/generate', [App\Http\Controllers\RentsController::class, 'generate'])->name('rents.generate');
-Route::get('/rents/generateFactura', [App\Http\Controllers\RentsController::class, 'generateFactura'])->name('rents.generate.factura');
+Route::prefix('apartments')->controller(App\Http\Controllers\ApartmentsController::class)->group(function(){
+    Route::get('/', 'index')->name('apartments');
+    Route::get('/view/{id}', 'show')->name('apartment.view');
+});
+Route::prefix('rents')->controller(App\Http\Controllers\RentsController::class)->group(function(){
+    Route::get('/generate', 'generate')->name('rents.generate');
+    Route::post('/generate', 'generate')->name('rents.generate');
+});
+Route::prefix('bills')->controller(App\Http\Controllers\BillController::class)->group(function(){
+    Route::get('/generate', 'generate')->name('bills.generate');
+    Route::get('/view/{id}', 'view')->name('bills.view');
+});
+Route::prefix('users')->controller(App\Http\Controllers\UsersController::class)->group(function(){
+    Route::get('/', 'index')->name('users');
+    Route::get('/view/{id}', 'show')->name('user.view');
+});

@@ -8,6 +8,7 @@ use Dotenv\Validator;
 use App\Models\Apartment;
 use Illuminate\Http\Request;
 use App\Models\ApartmentsRent;
+use App\Models\BillUser;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -128,36 +129,5 @@ class RentsController extends Controller
         }
         return view('rents.generate');
     }
-
-    public function generateFactura()
-    {
-        $client = User::with('billinginfo')->find(2);
-        $client->name = 'Alameda de Jandía';
-        $user  = User::has('apartments')->with(['billinginfo','apartments','apartments.rent','billinginfo.withholding','billinginfo.vat'])->find('23');
-
-        $date = Carbon::now();
-        $year = $date->year;
-        $month = $date->month;
-
-        $bill = ['user'=>$user,'client'=>$client];
-        $bill['detall'] = [];
-        $bill['amount'] = 0;
-        $bill['withholding'] = 0;
-        foreach($user->apartments as $apartment)
-        {
-            $amount = round($apartment->rent->monthly * ($apartment->pivot->share /100),2);
-            $withholding = $apartment->rent->monthly * ($user->billinginfo->withholding->coefficient);
-            $bill['detall'][] =[
-                "Concepto"=>"Renta del apartamento nº {$apartment->id}",
-                "Importe" => $amount
-            ];
-            $bill['amount'] += round($amount,2);
-        }
-        $bill['withholding'] += round($bill['amount'] * $user->billinginfo->withholding->coefficient, 2);
-        $bill['tax'] = round($bill['amount'] * $user->billinginfo->vat->coefficient, 2);
-        $bill['neto'] = round($bill['amount'] - $bill['withholding'] + $bill['tax'],2);
-
-        return response()->json($bill);
-        
-    }
 }
+    
