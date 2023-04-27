@@ -15,12 +15,15 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', function () {
+    return redirect()->route('login');
     return view('welcome');
 });
 
 Auth::routes();
-
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+
+Route::middleware('auth')->group(function() {
+
 Route::prefix('apartments')->controller(App\Http\Controllers\ApartmentsController::class)->group(function(){
     Route::get('/', 'index')->name('apartments');
     Route::get('/view/{id}', 'show')->name('apartment.view');
@@ -36,4 +39,6 @@ Route::prefix('bills')->controller(App\Http\Controllers\BillController::class)->
 Route::prefix('users')->controller(App\Http\Controllers\UsersController::class)->group(function(){
     Route::get('/', 'index')->name('users');
     Route::get('/view/{id}', 'show')->name('user.view');
+});
+
 });
