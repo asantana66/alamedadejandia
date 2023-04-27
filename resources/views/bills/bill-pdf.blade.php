@@ -2,7 +2,7 @@
 <html lang="en">
 
 <head>
-  <title>Title</title>
+  <title>Factura</title>
   <!-- Required meta tags -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
@@ -17,6 +17,9 @@
         table#detall tbody { border: 1px solid silver; border-left: 0; border-right: 0; }
         table#detall tbody tr { background-color: white; }
         table#detall tbody tr:nth-child(even) { background-color: #f1f1f1  !important; }
+        table#resumen tbody tr td { border: 1px solid silver ; }
+        table#resumen tbody tr td:nt-child(even) { border: 1px solid silver ; }
+        table#resumen tbody tr td:first-child { visibility: hidden; }
         table#detall tfoot tr { border: 0; }
         table#detall tbody tr td:first-child { padding-left: 0.5em; }
         table#detall tfoot tr td { border: 1px solid silver; border-left: 0; border-right: 0; }
@@ -71,47 +74,40 @@
                 </tr>
             </thead>
                 <tbody>
-                    @for ($i=0;$i<6;$i++)
+                    @foreach ($bill->detalls as $detall)
 
                     <tr>
-                        <td class="p-1" scope="row">Item</td>
-                        <td align="right">Item</td>
-                        <td align="right">Item</td>
-                        <td align="right">Item</td>
+                        <td class="p-1" scope="row">{{ $detall->caption }}</td>
+                        <td align="right">{{ $detall->qty }}</td>
+                        <td align="right">{{ $detall->price }}</td>
+                        <td align="right">{{ $detall->amount }}</td>
                     </tr>
-                    <tr>
-                        <td class="p-1" scope="row">Item</td>
-                        <td align="right">Item</td>
-                        <td align="right">Item</td>
-                        <td align="right">Item</td>
-                    </tr>
-                    @endfor
+                    @endforeach
                 </tbody>
-                <tfoot>
-                    <tr>
-                        <td class="p-1" scope="row" colspan="4"></td>
-                    </tr>
-                    <tr class="table-primary" >
-                        <td scope="row" colspan="2"></td>
-                        <td class="p-1"><span class="caption">Item</span></td>
-                        <td align="right">Item</td>
-                    </tr>
-                    <tr class="table-primary" >
-                        <td scope="row" colspan="2"></td>
-                        <td class="p-1"><span class="caption">Item</span></td>
-                        <td align="right">Item</td>
-                    </tr>
-                    <tr class="table-primary" >
-                        <td scope="row" colspan="2"></td>
-                        <td class="p-1 caption"><div class="">ItemItemItemItem</div></td>
-                        <td align="right">Item</td>
-                    </tr>
-                    <tr class="table-primary" >
-                        <td scope="row" colspan="2"></td>
-                        <td class="p-1 caption"><div>ItemItem</div></td>
-                        <td align="right">Item</td>
-                    </tr>
-                </tfoot>
+        </table>
+        <table id="resumen" class="table table-striped align-middle table-bordered">
+            <tbody>
+                <tr class="" >
+                    <td scope="row" class="w-50"></td>
+                    <td class="p-1"><span class="caption">Base Imponible</span></td>
+                    <td align="right">{{ $bill->taxable_base }}</td>
+                </tr>
+                <tr class=""" >
+                    <td scope="row"></td>
+                    <td class="p-1"><span class="caption">I.G.I.C. <small>({{ $bill->tax_coefficient }} %)</small></span></td>
+                    <td align="right">{{ $bill->taxs }}</td>
+                </tr>
+                <tr class="table-primary" >
+                    <td scope="row"></td>
+                    <td class="p-1 caption"><div class="">Retención <small>({{ $bill->withholding_coefficient }} %)</small></div></td>
+                    <td align="right">-{{ $bill->withholding }}</td>
+                </tr>
+                <tr class="table-primary" >
+                    <td scope="row"></td>
+                    <td class="p-1 caption"><div>Total</div></td>
+                    <td align="right">{{ $bill->amount }}</td>
+                </tr>
+            </tbody>
         </table>
     </div>
 
