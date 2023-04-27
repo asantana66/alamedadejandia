@@ -3,20 +3,6 @@
 @section('content')
 <div class="container">
     <div class="row justify-content-center">
-        <div class="col-md-3">
-            <a href="#" class="hide-menu"><<</a>
-            <ul>
-                <li>
-                    <a href="{{route('apartments')}}">Apartamentos</a>
-                </li>
-                <li>
-                    <a href="{{route('rents.generate')}}">Generar rentas según contrato</a>
-                </li>
-                <li>
-                    <a href="{{route('bills.generate')}}">Generar facturas</a>
-                </li>
-            </ul>
-        </div>
         <div class="col">
             <div class="card">
                 <div class="card-header">{{ __('Dashboard') }}</div>

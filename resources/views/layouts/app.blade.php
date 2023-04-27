@@ -20,7 +20,7 @@
     <div id="app">
         <nav class="navbar navbar-expand-md navbar-light bg-white shadow-sm">
             <div class="container">
-                <a class="navbar-brand" href="{{ url('/') }}">
+                <a class="navbar-brand" href="{{ route('home') }}">
                     {{ config('app.name', 'Laravel') }}
                 </a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="{{ __('Toggle navigation') }}">
@@ -37,17 +37,17 @@
                     <ul class="navbar-nav ms-auto">
                         <!-- Authentication Links -->
                         @guest
-                            @if (Route::has('login'))
+                        {{--
+                        @if (Route::has('login'))
                                 <li class="nav-item">
                                     <a class="nav-link" href="{{ route('login') }}">{{ __('Login') }}</a>
                                 </li>
                             @endif
-
                             @if (Route::has('register'))
                                 <li class="nav-item">
                                     <a class="nav-link" href="{{ route('register') }}">{{ __('Register') }}</a>
                                 </li>
-                            @endif
+                            @endif --}}
                         @else
                             <li class="nav-item dropdown">
                                 <div class="badge bg-danger d-block">{{ Auth::user()->roles()->orderBy('id')->pluck('name')->first() }}</div>
@@ -72,9 +72,38 @@
                 </div>
             </div>
         </nav>
+        @section('menu')
 
-        <main class="py-4">
-            @yield('content')
+        <a href="#" class="hide-menu"><<</a>
+        <ul>
+            <li>
+                <a href="{{route('apartments')}}">Apartamentos</a>
+            </li>
+            @can('admin')
+            <li>
+                <a href="{{route('rents.generate')}}">Generar rentas según contrato</a>
+            </li>
+            @endcan
+            <li>Facturas
+                @can('admin')
+                <ul>
+                    <li><a href="{{route('bills.generate')}}">Generar facturas</a></li>
+                </ul>
+                @endcan
+            </li>
+        </ul>
+        @endsection
+        <main class="container-fluid py-4">
+            <div class="row">
+                @auth()
+                <div class="col-md-3">
+                    @yield('menu')
+                </div>
+                @endauth
+                <div class="col">
+                    @yield('content')
+                </div>
+            </div>
         </main>
     </div>
     @stack('scripts')
