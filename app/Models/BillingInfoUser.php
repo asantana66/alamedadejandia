@@ -10,6 +10,8 @@ class BillingInfoUser extends Model
 {
     use HasFactory;
 
+    protected $fillable = ['counter'];
+
     public function user()
     {
         return $this->belongsTo(\App\Models\User::class);

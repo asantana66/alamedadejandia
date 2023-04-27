@@ -8,6 +8,7 @@ use App\Models\BillUser;
 use Illuminate\Http\Request;
 use Barryvdh\DomPDF\Facade\Pdf;
 use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Storage;
 
 class BillController extends Controller
 {
@@ -23,10 +24,18 @@ class BillController extends Controller
             // $pdf = Pdf::loadHTML($pdf);
             // // $pdf = Pdf::loadHTML("<h1>Hello, world!!</h1>");
             $pdf = Pdf::loadView("bills.bill-pdf", compact('bill'));
-            return $pdf->stream();
+            dump(
+                public_path(),
+                storage_path(),
+                storage_path('facturas\1'),
+                $bill->storage(),
+            );
+            Storage::disk('public')->put($bill->storage(), $pdf->output());
+            Storage::put('factura.pdf', $pdf->output());
+            // return $pdf->stream();
             // $pdf = Pdf::loadHTML("<h1>Hello, world!!</h1>");
             // return $pdf->stream();
-            return view('bills.bill-pdf', compact('bill'));
+            // return view('bills.bill-pdf', compact('bill'));
         }
 
     }
@@ -37,10 +46,12 @@ class BillController extends Controller
         $client->name = 'Alameda de Jandía';
         $users  = User::has('apartments')->with(['billinginfo','apartments','apartments.rent','billinginfo.withholding','billinginfo.vat'])->get();
 
+        set_time_limit(0);
+
         foreach($users as $user)
         {
 
-            $date = Carbon::now();
+            $date = Carbon::now()->startOfMonth();
             $year = $date->year;
             $month = $date->month;
 
@@ -56,13 +67,22 @@ class BillController extends Controller
             $data['detall'] = [];
             $data['amount'] = 0;
             $data['withholding'] = 0;
+
+            $detall = [];
             foreach($user->apartments as $apartment)
             {
+
                 $amount = round($apartment->rent->monthly * ($apartment->pivot->share /100),2);
                 $withholding = $apartment->rent->monthly * ($user->billinginfo->withholding->coefficient);
                 $data['detall'][] =[
-                    "Concepto"=>"Renta del apartamento nº {$apartment->id}",
-                    "Importe" => $amount
+                    "caption"=>"Renta del apartamento nº {$apartment->id}",
+                    "price" => $amount,
+                    'tax_rate' => round($user->billinginfo->vat->type, 2),
+                    'tax' => round($amount * $user->billinginfo->vat->coefficient, 2),
+
+
+                    "qty" => 1,
+                    "amount" => $amount
                 ];
                 $data['amount'] += round($amount,2);
             }
@@ -78,6 +98,8 @@ class BillController extends Controller
             $bill->amount = $data['neto'];
 
             $bill->save();
+            $bill->detalls()->createMany($data['detall']);
+            // dump($bill->toArray(), $data['detall']);
         }
 
     }
