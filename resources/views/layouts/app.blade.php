@@ -12,9 +12,11 @@
     <!-- Fonts -->
     <link rel="dns-prefetch" href="//fonts.gstatic.com">
     <link href="https://fonts.bunny.net/css?family=Nunito" rel="stylesheet">
+    @livewireStyles
 
     <!-- Scripts -->
     @vite(['resources/sass/app.scss', 'resources/js/app.js'])
+
 </head>
 <body>
     <div id="app">
@@ -76,10 +78,13 @@
 
         <a href="#" class="hide-menu"><<</a>
         <ul>
+            @can('admin')
+            <li>
+                <a href="{{route('users')}}">Propietarios</a>
+            </li>
             <li>
                 <a href="{{route('apartments')}}">Apartamentos</a>
             </li>
-            @can('admin')
             <li>
                 <a href="{{route('rents.generate')}}">Generar rentas según contrato</a>
             </li>
@@ -96,7 +101,7 @@
         <main class="container-fluid py-4">
             <div class="row">
                 @auth()
-                <div class="col-md-3">
+                <div class="col-md-2 menu border-1 border-end">
                     @yield('menu')
                 </div>
                 @endauth
@@ -106,6 +111,7 @@
             </div>
         </main>
     </div>
+    @livewireScripts
     @stack('scripts')
 </body>
 </html>

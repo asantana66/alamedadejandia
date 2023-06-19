@@ -19,24 +19,16 @@ class BillController extends Controller
         if($bill)
         {
             \Debugbar::disable();
+            $linesPerRow = 20;
 
-            // $pdf = view("bills.bill", compact('bill'))->render();
-            // $pdf = Pdf::loadHTML($pdf);
-            // // $pdf = Pdf::loadHTML("<h1>Hello, world!!</h1>");
-            $pdf = Pdf::loadView("bills.bill-pdf", compact('bill'));
-            dump(
-                public_path(),
-                storage_path(),
-                storage_path('facturas\1'),
-                $bill->storage(),
-            );
-            Storage::disk('public')->put($bill->storage(), $pdf->output());
-            Storage::put('factura.pdf', $pdf->output());
-            // return $pdf->stream();
-            // $pdf = Pdf::loadHTML("<h1>Hello, world!!</h1>");
-            // return $pdf->stream();
-            // return view('bills.bill-pdf', compact('bill'));
+            $pdf = Pdf::loadView("bills.bill-pdf", compact('bill','linesPerRow'));
+            return $pdf->stream();
         }
+
+    }
+
+    public function generation()
+    {
 
     }
 
@@ -51,7 +43,7 @@ class BillController extends Controller
         foreach($users as $user)
         {
 
-            $date = Carbon::now()->startOfMonth();
+            $date = Carbon::now()->endOfMonth();
             $year = $date->year;
             $month = $date->month;
 

@@ -12,7 +12,8 @@ class UsersController extends Controller
      */
     public function index()
     {
-        //
+        $users = User::role('Propietario')->Paginate(25);
+        return view('users.index', compact('users'));
     }
 
     /**

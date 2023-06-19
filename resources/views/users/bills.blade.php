@@ -1,6 +1,3 @@
-@foreach($bills as $bill)
-<div>{{$bill->date}} - {{$bill->amount}}</div>
-@endforeach
 <div class="">
     <table class="table table-striped table-bordered">
         <thead class="table-dark">
@@ -18,12 +15,12 @@
             @foreach($bills as $bill)
             <tr class="">
                 <td scope="row">{{ $bill->doc_num }}</td>
-                <td>{{ $bill->date }}</td>
-                <td align="right">{{ $bill->taxable_base }} €</td>
-                <td align="right">{{ $bill->taxs }} €</td>
-                <td align="right">{{ $bill->withholding }} €</td>
-                <td align="right">{{ $bill->amount }} €</td>
-                <td>{{ Html::link(route('bills.view', ['id'=>$bill->id]),'veras') }}</td>
+                <td>{{ Carbon\Carbon::parse($bill->date)->locale('es')->isoFormat('ll') }}</td>
+                <td class="text-end">{{ $bill->taxable_base }} €</td>
+                <td class="text-end">{{ $bill->taxs }} €</td>
+                <td class="text-end">-{{ $bill->withholding }} €</td>
+                <td class="text-end">{{ $bill->amount }} €</td>
+                <td class="text-center">{{ Html::link(route('bills.view', ['id'=>$bill->id]),'veras') }}</td>
             </tr>
             @endforeach
         </tbody>
