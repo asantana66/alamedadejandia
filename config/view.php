@@ -14,6 +14,7 @@ return [
     */
 
     'paths' => [
+        resource_path('themes\gentelella\views'),
         resource_path('views'),
     ],
 

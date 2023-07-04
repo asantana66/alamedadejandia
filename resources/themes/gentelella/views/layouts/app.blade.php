@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>{{ env('APP_NAME') ?? 'Alameda de Jandía' }}</title>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap -->
+    <link href="{{ url('themes/gentelella/vendors/bootstrap/dist/css/bootstrap.min.css') }}" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="{{ url('themes/gentelella/vendors/font-awesome/css/font-awesome.min.css') }}" rel="stylesheet">
+    <!-- NProgress -->
+    <link href="{{ url('themes/gentelella/vendors/nprogress/nprogress.css') }}" rel="stylesheet">
+    <!-- iCheck -->
+    <link href="{{ url('themes/gentelella/vendors/iCheck/skins/flat/green.css') }}" rel="stylesheet">
+
+    <!-- bootstrap-progressbar -->
+    <link href="{{ url('../themes/gentelella/vendors/bootstrap-progressbar/css/bootstrap-progressbar-3.3.4.min.css') }}"
+        rel="stylesheet">
+    <!-- JQVMap -->
+    <link href="{{ url('themes/gentelella/vendors/jqvmap/dist/jqvmap.min.css" rel="stylesheet') }}" />
+    <!-- bootstrap-daterangepicker -->
+    <link href="{{ url('themes/gentelella/vendors/bootstrap-daterangepicker/daterangepicker.css') }}" rel="stylesheet">
+
+    <!-- Custom Theme Style -->
+    <link href="{{ url('themes/gentelella/build/css/custom.min.css') }}" rel="stylesheet">
+
+    @livewireStyles
+
+</head>
+
+<body class="nav-md footer_fixed">
+    <div class="container body">
+        <div class="main_container">
+            <div class="col-md-3 left_col">
+                <div class="left_col scroll-view">
+
+                    @include('common.menunav')
+
+                </div>
+            </div>
+
+            @include('common.topnav')
+
+            <!-- page content -->
+            <div class="right_col" role="main">
+                <!-- top tiles -->
+                @yield('content')
+            </div>
+            <!-- /page content -->
+
+            <!-- footer content -->
+            <footer>
+                <div class="pull-right">
+                    Gentelella - Bootstrap Admin Template by <a href="https://colorlib.com">Colorlib</a>
+                </div>
+                <div class="clearfix"></div>
+            </footer>
+            <!-- /footer content -->
+        </div>
+    </div>
+
+    <!-- jQuery -->
+    <script src="{{ url('themes/gentelella/vendors/jquery/dist/jquery.min.js') }}"></script>
+    <!-- Bootstrap -->
+    <script src="{{ url('themes/gentelella/vendors/bootstrap/dist/js/bootstrap.bundle.min.js') }}"></script>
+    <!-- FastClick -->
+    <script src="{{ url('themes/gentelella/vendors/fastclick/lib/fastclick.js') }}"></script>
+    <!-- NProgress -->
+    <script src="{{ url('themes/gentelella/vendors/nprogress/nprogress.js') }}"></script>
+    <!-- Chart.js -->
+    <script src="{{ url('themes/gentelella/vendors/Chart.js/dist/Chart.min.js') }}"></script>
+    <!-- gauge.js -->
+    <script src="{{ url('themes/gentelella/vendors/gauge.js/dist/gauge.min.js') }}"></script>
+    <!-- bootstrap-progressbar -->
+    <script src="{{ url('themes/gentelella/vendors/bootstrap-progressbar/bootstrap-progressbar.min.js') }}"></script>
+    <!-- iCheck -->
+    <script src="{{ url('themes/gentelella/vendors/iCheck/icheck.min.js') }}"></script>
+    <!-- Skycons -->
+    <script src="{{ url('themes/gentelella/vendors/skycons/skycons.js') }}"></script>
+    <!-- Flot -->
+    <script src="{{ url('themes/gentelella/vendors/Flot/jquery.flot.js') }}"></script>
+    <script src="{{ url('themes/gentelella/vendors/Flot/jquery.flot.pie.js') }}"></script>
+    <script src="{{ url('themes/gentelella/vendors/Flot/jquery.flot.time.js') }}"></script>
+    <script src="{{ url('themes/gentelella/vendors/Flot/jquery.flot.stack.js') }}"></script>
+    <script src="{{ url('themes/gentelella/vendors/Flot/jquery.flot.resize.js') }}"></script>
+    <!-- Flot plugins -->
+    <script src="{{ url('themes/gentelella/vendors/flot.orderbars/js/jquery.flot.orderBars.js') }}"></script>
+    <script src="{{ url('themes/gentelella/vendors/flot-spline/js/jquery.flot.spline.min.js') }}"></script>
+    <script src="{{ url('themes/gentelella/vendors/flot.curvedlines/curvedLines.js') }}"></script>
+    <!-- DateJS -->
+    <script src="{{ url('themes/gentelella/vendors/DateJS/build/date.js') }}"></script>
+    <!-- JQVMap -->
+    <script src="{{ url('themes/gentelella/vendors/jqvmap/dist/jquery.vmap.js') }}"></script>
+    <script src="{{ url('themes/gentelella/vendors/jqvmap/dist/maps/jquery.vmap.world.js') }}"></script>
+    <script src="{{ url('themes/gentelella/vendors/jqvmap/examples/js/jquery.vmap.sampledata.js') }}"></script>
+    <!-- bootstrap-daterangepicker -->
+    <script src="{{ url('themes/gentelella/vendors/moment/min/moment.min.js') }}"></script>
+    <script src="{{ url('themes/gentelella/vendors/bootstrap-daterangepicker/daterangepicker.js') }}"></script>
+
+    <!-- Custom Theme Scripts -->
+    <script src="{{ url('themes/gentelella//build/js/custom.min.js') }}"></script>
+
+    @livewireScripts
+    @stack('scripts')
+</body>
+
+</html>
