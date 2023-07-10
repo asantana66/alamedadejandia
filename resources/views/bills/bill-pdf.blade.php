@@ -109,7 +109,8 @@
                 <td>&nbsp;</td>
                 <td class="w-50 pl-2">
                     <div class="mb-5">
-                        <p class="m-0" style="text-align: right">Factura. núm.: {{ Carbon\Carbon::parse($bill->date)->locale('es_ES')->isoFormat('YYYY') }}-{{ Str::padLeft($bill->doc_num,3,'0') }}</p>
+                        {{-- <p class="m-0" style="text-align: right">Factura. núm.: {{ Carbon\Carbon::parse($bill->date)->locale('es_ES')->isoFormat('YYYY') }}-{{ Str::padLeft($bill->doc_num,3,'0') }}</p> --}}
+                        <p class="m-0" style="text-align: right">Factura. núm.: {{ $bill->fullDocNum }}</p>
                         <p class="m-0" style="text-align: right">Fecha: {{ Carbon\Carbon::parse($bill->date)->locale('es_ES')->isoFormat('DD/MM/YYYY') }}</p>
                     </div>
                     <div class="border p-2 bg-light">

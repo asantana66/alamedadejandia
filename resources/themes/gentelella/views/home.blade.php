@@ -3,7 +3,7 @@
 @section('content')
 <div class="x_content">
 
-  <div class="row justify-content-center">
+  <div class="row justify-content-start">
     <div class="col-md-2   widget widget_tally_box">
         <div class="x_panel">
           <div class="x_title">

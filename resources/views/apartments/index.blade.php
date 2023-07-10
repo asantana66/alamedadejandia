@@ -6,7 +6,7 @@
         <div class="x_title">
             <p class="h2">Apartamentos</p>
         </div>
-        <div class="table-responsive-">
+        <div class="table-responsive">
             <table class="table table-striped jambo_table bulk_action align-middle">
                 <caption>Listado de apartamentos</caption>
                 <thead>

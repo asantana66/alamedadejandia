@@ -7,6 +7,7 @@ use App\Models\BillDetall;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class BillUser extends Model
@@ -28,6 +29,15 @@ class BillUser extends Model
             $pdf = Pdf::loadView("bills.bill-pdf", compact('bill'));
             Storage::disk('public')->put($bill->storage(), $pdf->output());
         });
+    }
+
+    public function fullDocNum(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($value, array $bill) => (
+                $year = Carbon::parse($bill['date'])->year . '-' .\Str::padLeft($bill['doc_num'],3,'0')
+            ),
+        );
     }
 
     public function emitter()

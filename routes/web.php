@@ -30,10 +30,13 @@ Route::middleware('auth')->group(function() {
     });
     Route::prefix('rents')->controller(App\Http\Controllers\RentsController::class)->group(function(){
         Route::get('/generate', 'generate')->name('rents.generate');
-        Route::post('/generate', 'generate')->name('rents.generate');
+        Route::post('/generate', 'generate')->name('rents.generate.post');
     });
     Route::prefix('bills')->controller(App\Http\Controllers\BillController::class)->group(function(){
-        Route::get('/generate', 'generate')->name('bills.generate');
+        Route::get('/generation', 'generation')->name('bills.generation');
+        Route::get('/relation/{year?}/{month?}', 'relation')->name('bills.relation');
+        Route::post('/send', 'send')->name('bills.send');
+        Route::post('/generate', 'generate')->name('bills.generate');
         Route::get('/view/{id}', 'view')->name('bills.view');
     });
     Route::prefix('users')->controller(App\Http\Controllers\UsersController::class)->group(function(){
